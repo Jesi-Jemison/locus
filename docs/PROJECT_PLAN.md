@@ -1,29 +1,41 @@
-# Locus — Initial Project Plan
+# Locus — Project Plan and Current Status
 
-**Baseline:** 2026-11-16. The code and README already describe a complete static site; this is a verification and migration plan, not a greenfield build.
+**Status reviewed:** 2026-12-04. Locus is already deployed at its custom domain; the remaining work is production verification, release readiness, and the next product augmentation.
 
-## Phase 0 — Existing site audit
-- [x] Inventory `dist/`, downloads, source notes and current workflows (repository-level pass; see [ASSET_INVENTORY.md](ASSET_INVENTORY.md)).
-- [x] Review documented source families, vintages, and public provider terms; see [ASSET_INVENTORY.md](ASSET_INVENTORY.md). File-level workbook source rows and unresolved licence evidence remain release gates.
-- [ ] Record screenshots and outstanding UX issues.
+## What is live
 
-## Phase 1 — Preview deployment
-- [ ] Import existing `Jesi-Jemison/locus` repository into Vercel.
-- [ ] Confirm deployment serves `dist/` with no build command as documented in README.
-- [ ] Run a smoke test: map loads; area search and profile interactions work; references download; optional business-list upload stays in browser session.
+- The production site is [locus.jesicat.online](https://locus.jesicat.online). It returned HTTP 200 on 2026-12-04.
+- Vercel reports a READY production deployment sourced from `Jesi-Jemison/locus`, branch `main`, commit `ee2e8d887754a1228bf738be965057f14d0c48b3`. The GitHub default branch head matched that commit during this review.
+- The current app includes the locality map, area profiles, business-list tools, overlay studio, downloads and five visual themes.
+- The live review confirmed the map, locality search, theme switching, a Newtown SAL profile and the Sydney - City and Inner South SA4 profile.
+- The live review found horizontal overflow at a 390 px mobile viewport on the profile view. Details and remaining checks are in [DECISIONS.md](DECISIONS.md).
 
-## Phase 2 — Polish and compliance
-- [ ] Test desktop/mobile, keyboard, screen-reader labels, contrast and fallback states.
-- [ ] Review performance and size of bundled geographical files.
-- [ ] Close the licence gates documented in [ASSET_INVENTORY.md](ASSET_INVENTORY.md), including AEC notice/acceptance, supplied-segment rights, file-level workbook sources, exact NSW terms, and third-party notices.
+## Phase 1 — Deployment and core-flow verification
 
-## Phase 3 — Domain migration and release
-- [ ] Attach `locus.jesicat.online` after preview approval and licence gates are closed.
-- [ ] Update DNS only after verifying Vercel project settings.
-- [ ] Document rollback to prior deployment and monitor broken paths.
+- [x] Confirm Vercel production deployment and custom domain.
+- [x] Confirm the production source repository, branch and deployed commit.
+- [x] Smoke-check the live map, locality search, theme selector and Census profile flow.
+- [ ] Verify GitHub-to-Vercel automatic deployments by observing a controlled source update and its production result; deployment metadata alone does not prove the trigger is configured.
+- [ ] Retest live workbook downloads, reconstructed national workbook size/digest, and business-list upload privacy/network behaviour.
 
-## Definition of done
-Reliable map and profiles, intact downloads, clear data provenance, no unexpected upload retention, working custom domain and rollback instructions, and resolved source/licence gates.
+## Phase 2 — Release readiness
 
-## Current cautions
-The existing repo contains real site files. Preserve and review them; do not replace them with a generic starter bundle. The site bundle is large and includes user-supplied segment outputs whose redistribution rights are unverified. A non-commercial-use and source/software notice page is now linked from the map and footer. Do not treat the preview or public release as licence-cleared until the recorded gates are closed.
+- [ ] Fix the mobile profile horizontal overflow and review other small-screen layouts.
+- [ ] Check keyboard access, screen-reader labels, contrast and fallback states.
+- [ ] Review initial-load and map-data performance on desktop and mobile.
+- [ ] Complete the source and licence gates in [ASSET_INVENTORY.md](ASSET_INVENTORY.md), especially AEC terms and notices, Mosaic/Helix redistribution rights and vintages, ABS DataPack licensing evidence, exact NSW layer terms, workbook source sheets, and local third-party licence notices.
+- [ ] Record rollback steps and a simple production-path monitoring procedure.
+
+## Next product augmentation
+
+After the release-readiness fixes and verification, build an **area comparison** view for two to four selectable localities or SA4s. Show comparable Census 2021 measures with source labels, denominators, percentages where meaningful, graphs, a table and CSV download. Preserve the 2021 data vintage and explain measures that are partial or multi-response.
+
+After comparison, the next larger data addition is an opt-in business directory overlay, starting with a sourced and reviewed Sydney contractor/developer dataset. Keep each organization record source-labelled and date-stamped, and support filtering and spreadsheet export.
+
+## Definition of done for the current readiness pass
+
+Core production paths work on desktop and mobile; downloads and upload handling are verified; accessibility and performance issues are addressed; source attribution and redistribution rights are documented; and rollback steps are usable. The site is already live, so this checklist is a readiness pass for updates and broader promotion, not a plan to launch the domain.
+
+## Scope boundary
+
+This document records the current product and work sequence. It does not authorize changing production data or site code as part of documentation-only reconciliation.
