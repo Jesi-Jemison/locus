@@ -1,8 +1,9 @@
 # Locus asset inventory and source/licence audit
 
-**Reviewed:** 2026-11-23  
+**Repository and source audit reviewed:** 2026-11-23  
+**Production follow-up:** 2026-12-04  
 **Repository:** `Jesi-Jemison/locus`  
-**Review scope:** committed file inventory, deployment manifest, browser source references, documented source/vintage notes, and publicly available source-provider terms. The binary master workbooks and their embedded Sources sheets could not be read through the connected GitHub file interface; no live browser or Vercel preview was tested.
+**Review scope:** committed file inventory, deployment manifest, browser source references, documented source/vintage notes, and publicly available source-provider terms. The binary master workbooks and their embedded Sources sheets could not be read through the connected GitHub file interface. The 2026-11-23 repository audit did not include a live browser or Vercel preview test; a separate production browser follow-up is recorded below.
 
 ## Repository and deployment shape
 
@@ -48,12 +49,20 @@
 4. Confirm the exact NSW Suburb layer’s item-level terms; the site now links to the NSW Spatial Services and NSWEC attributions from the map.
 5. The site now has a Leaflet/SheetJS notice and links to their licences; include local copies of the licence texts and verify upstream notices before distribution.
 6. Retain the DataPack licensing README/acquisition record and confirm its licence matches the methodology’s CC BY 4.0 statement.
-7. After the Vercel preview exists, test dataset links, the reconstructed national workbook and digest, direct NSW workbook download, live map attribution, and upload privacy/network behaviour.
+7. In production, test dataset links, the reconstructed national workbook and digest, direct NSW workbook download, live map attribution, and upload privacy/network behaviour.
 
 ## Audit disposition
 
-The repository-level source review is complete for the files and provider terms available here. A visible non-commercial-use statement and source/software notice page have been added. **Licence sign-off is not complete** because the full AEC derivative-product notice/acceptance record, supplied segmentation rights, DataPack package licence record, exact NSW layer terms, local software licence texts, and workbook source sheets remain unresolved. Do not treat the Vercel preview or custom-domain release as licence-cleared until those gates are closed.
+The repository-level source review is complete for the files and provider terms available here. A visible non-commercial-use statement and source/software notice page are present. **Licence sign-off is not complete** because the full AEC derivative-product notice/acceptance record, supplied segmentation rights, DataPack package licence record, exact NSW layer terms, local software licence texts, and workbook source sheets remain unresolved. The site being publicly deployed does not clear these gates.
+
+## Production follow-up — 2026-12-04
+
+The current public site, [locus.jesicat.online](https://locus.jesicat.online), returned HTTP 200. Vercel reported a READY production deployment from `Jesi-Jemison/locus`, branch `main`, commit `ee2e8d887754a1228bf738be965057f14d0c48b3`; that matched the GitHub default branch head at review time.
+
+A live browser review confirmed the map, locality search, all five theme choices, a Newtown SAL profile and the Sydney - City and Inner South SA4 profile. It found horizontal overflow in the profile view at a 390 px viewport. The public page still labels the product “Private workspace.”
+
+The 2026-12-04 review did **not** retest workbook downloads, upload network/privacy behaviour, keyboard/screen-reader accessibility, or GitHub-to-Vercel automatic deployment. These remain open runtime checks. The audit's data redistribution and software notice gates above also remain open; production availability is not licence approval.
 
 ## Scope boundary
 
-This checkpoint documents what is in Git and what public source-provider terms say. It does not change site code, data, deployment configuration, DNS, or the current published site.
+This checkpoint documents what is in Git, what public source-provider terms say, and the limited production checks listed above. It does not change site code, data, deployment configuration, DNS, or the current published site.
