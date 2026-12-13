@@ -1,6 +1,6 @@
 # Locus — Project Plan and Current Status
 
-**Status reviewed:** 2026-12-04. Locus is already deployed at its custom domain; the remaining work is production verification, release readiness, and the next product augmentation.
+**Status reviewed:** 2026-12-13. Locus is already deployed at its custom domain; the remaining work is production verification, release readiness, and the next product augmentation.
 
 ## What is live
 
@@ -15,12 +15,14 @@
 - [x] Confirm Vercel production deployment and custom domain.
 - [x] Confirm the production source repository, branch and deployed commit.
 - [x] Smoke-check the live map, locality search, theme selector and Census profile flow.
-- [ ] Verify GitHub-to-Vercel automatic deployments by observing a controlled source update and its production result; deployment metadata alone does not prove the trigger is configured.
-- [ ] Retest live workbook downloads, reconstructed national workbook size/digest, and business-list upload privacy/network behaviour.
+- [x] Verify GitHub-to-Vercel automatic deployment with a controlled merge: PR #3 merged to `main` and produced READY production commit `50711540976ac671027aa8445153bd2217513858` on the custom domain.
+- [ ] Retest workbook downloads on production. Preview checks passed: NSW workbook 11,251,365 bytes; Australia workbook 27,024,583 bytes with SHA-256 matching the download manifest.
+- [ ] Complete a browser network trace for business-list uploads. The file handler reads the selected file locally, but runtime network behaviour and session cleanup remain unverified.
 
 ## Phase 2 — Release readiness
 
-- [ ] Fix the mobile profile horizontal overflow and review other small-screen layouts.
+- [x] Fix the mobile profile horizontal overflow at 390 px; preview verification confirms the table scrolls within its own container.
+- [ ] Review other small-screen layouts.
 - [ ] Check keyboard access, screen-reader labels, contrast and fallback states.
 - [ ] Review initial-load and map-data performance on desktop and mobile.
 - [ ] Complete the source and licence gates in [ASSET_INVENTORY.md](ASSET_INVENTORY.md), especially AEC terms and notices, Mosaic/Helix redistribution rights and vintages, ABS DataPack licensing evidence, exact NSW layer terms, workbook source sheets, and local third-party licence notices.
@@ -34,7 +36,7 @@ After comparison, the next larger data addition is an opt-in business directory 
 
 ## Definition of done for the current readiness pass
 
-Core production paths work on desktop and mobile; downloads and upload handling are verified; accessibility and performance issues are addressed; source attribution and redistribution rights are documented; and rollback steps are usable. The site is already live, so this checklist is a readiness pass for updates and broader promotion, not a plan to launch the domain.
+Core production paths work on desktop and mobile; downloads and upload handling are verified; accessibility and performance issues are addressed; source attribution and redistribution rights are documented; and rollback steps are usable. The site is already live, so this checklist is a readiness pass for updates and broader promotion, not a plan to launch the domain. Source/licence evidence, accessibility/performance review, production download retest, upload network trace, and rollback/monitoring documentation remain open.
 
 ## Scope boundary
 
