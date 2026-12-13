@@ -1,15 +1,15 @@
 # Locus — Architecture Notes
 
-**Reviewed:** 2026-12-04
+**Reviewed:** 2026-12-13
 
 ## Production architecture
 
 - Static website hosted on Vercel at [locus.jesicat.online](https://locus.jesicat.online).
 - Vercel serves the committed `dist/` folder; `vercel.json` has no build command and sets `outputDirectory: dist`.
-- The production deployment reports repository `Jesi-Jemison/locus`, branch `main`, and commit `ee2e8d887754a1228bf738be965057f14d0c48b3`; this matched the GitHub default branch head when checked.
+- The production deployment reports repository `Jesi-Jemison/locus`, branch `main`, and READY commit `50711540976ac671027aa8445153bd2217513858`.
 - The complete mapping assets, demographic data, vendor scripts and downloads live under `dist/`; preserve their relative paths.
 - The app includes Explore, Area profiles, Business lists, Overlay studio and Data & downloads, with five visual themes.
-- Browser review confirmed map, locality search, theme switching, and locality/SA4 Census profile flows. It found horizontal overflow on the mobile profile view at 390 px.
+- Browser review confirmed map, locality search, theme switching, and locality/SA4 Census profile flows. PR #3 fixed the 390 px profile table overflow; the preview check confirmed the table scrolls within its panel.
 
 ## Data and browser handling
 
@@ -22,14 +22,14 @@
 ## Deployment and recovery
 
 - The public custom domain is already configured and live.
-- Vercel deployment metadata links the production artifact to the GitHub repository and commit. Automatic deployments on every push to `main` remain unverified.
+- A controlled merge of PR #3 to `main` triggered a READY production deployment, confirming the GitHub-to-Vercel path.
 - Document rollback steps and production path monitoring before broader promotion.
 
 ## Next verification
 
-1. Fix mobile profile overflow and inspect other narrow layouts.
-2. Test workbook downloads in production, including national workbook reconstruction and digest.
-3. Verify upload handling through browser network/runtime observation.
+1. Inspect other narrow layouts; the 390 px profile overflow is fixed.
+2. Retest workbook downloads in production; preview reconstruction, file size and digest checks passed.
+3. Complete upload handling verification through browser network/runtime observation.
 4. Check keyboard access, screen-reader labels, contrast, fallback behaviour and loading performance.
 5. Close the source/licence gates in [ASSET_INVENTORY.md](ASSET_INVENTORY.md).
 
