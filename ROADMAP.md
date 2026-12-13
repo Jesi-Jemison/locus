@@ -4,10 +4,10 @@
 
 | Milestone | Priority / status | Deliverables and acceptance evidence |
 | --- | --- | --- |
-| 1. Close release readiness | P0 · partly verified | Fix the known horizontal overflow at 390px profile view; inspect other narrow widths, keyboard navigation, contrast, labels and load performance. Verify browser-session handling for uploaded business lists and workbook downloads. |
-| 2. Data and deployment verification | P0 · open | Reconcile data/software sources and licences, workbook digest and reconstructed files. Verify GitHub-to-Vercel deployment trigger and rollback; a deployment record alone is insufficient evidence. |
+| 1. Close release readiness | P0 · in progress | Mobile profile overflow fixed and verified at 390px; NSW and Australia workbook downloads verified in preview, including the Australia manifest SHA-256. Still inspect other narrow widths, accessibility and load performance; complete an upload network trace. |
+| 2. Data and deployment verification | P0 · partly verified | A controlled merge to `main` triggered a READY production deployment on `locus.jesicat.online` at `50711540976ac671027aa8445153bd2217513858`; workbook download checks passed on preview. Source and redistribution evidence, production download retest, and rollback/monitoring notes remain open. |
 | 3. Area comparison | P1 · proposed next augmentation | Compare two to four localities/SA4s using comparable Census 2021 measures, source vintage, denominators and caveats. Include graph, table and CSV export; label partial distributions and prevent misleading percentages. |
 | 4. Ecosystem integrations | P2 · gated | Use Locus as reference geography for other apps only through a documented, versioned interface. Do not duplicate Census datasets or expose user-uploaded business lists. |
 | 5. Maintenance | P2 · planned | Keep geography vintage, attribution, asset licences, privacy notices and performance limits current. |
 
-**Immediate next action:** close the mobile overflow and data/download/privacy checks before adding comparison features. Production domain and reviewed screens are evidenced in the existing 4 December notes; remaining properties require fresh verification.
+**Immediate next action:** finish the upload privacy trace, accessibility/performance review, production download retest, and source/licence gates. Then document rollback and monitoring before starting area comparison.
