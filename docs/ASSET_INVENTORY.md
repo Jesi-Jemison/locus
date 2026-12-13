@@ -66,3 +66,11 @@ The 2026-12-04 review did **not** retest workbook downloads, upload network/priv
 ## Scope boundary
 
 This checkpoint documents what is in Git, what public source-provider terms say, and the limited production checks listed above. It does not change site code, data, deployment configuration, DNS, or the current published site.
+
+## Verification update — 2026-12-13
+
+- PR #3 fixed the 390 px profile table overflow. On its Vercel preview, the page remained within a 390 px viewport and the wide table scrolled inside its own panel. The merged fix is live on the production alias.
+- Preview download checks passed: NSW workbook downloaded at 11,251,365 bytes; reconstructed Australia workbook at 27,024,583 bytes with SHA-256 matching the manifest (053bcbf3d4e4eaa0a3295a9fe3372d42101bbdbd388d4dbd20c4e99d6f5fd597). These were preview checks; production download retesting remains open.
+- A controlled merge to main produced a READY Vercel production deployment, confirming the GitHub-to-Vercel deployment path.
+- A synthetic one-row CSV was loaded in the preview Business lists UI and appeared as one pending record. The file input handler reads the selected file via browser-side arrayBuffer(). A full network trace and session-cleanup check were not completed, so the browser-only privacy statement remains unverified.
+- All source/licence gates in the audit above remain open until supporting source notices, terms, permissions, and vintages are recorded. In particular: AEC derivative-product notice and acceptance evidence; Mosaic/Helix redistribution rights and vintage; ABS DataPack product licence; exact NSW layer terms; workbook notices; and bundled third-party licence texts.
