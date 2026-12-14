@@ -1,6 +1,6 @@
 # Locus — Project Plan and Current Status
 
-**Status reviewed:** 2026-12-14, 15:18 Australia/Sydney. Locus is deployed at its custom domain. The Phase 2 area-comparison feature has merged and passed production smoke checks. Phase 1 readiness remains partly blocked.
+**Status reviewed:** 2026-12-14, 16:00 Australia/Sydney. Locus is deployed at its custom domain. Phase 2 area comparison is merged and production-smoke-tested. Supabase dashboard access to Jesicat Platform is confirmed; rollback/monitoring rehearsal is being completed. Privacy, accessibility and performance checks are intentionally deferred to the later handover review.
 
 ## What is live
 
@@ -26,7 +26,7 @@
 - [ ] Check keyboard access, screen-reader labels, contrast and fallback states.
 - [ ] Review initial-load and map-data performance on desktop and mobile.
 - [ ] Complete the source and licence gates in [ASSET_INVENTORY.md](ASSET_INVENTORY.md), especially AEC terms and notices, Mosaic/Helix redistribution rights and vintages, ABS DataPack licensing evidence, exact NSW layer terms, workbook source sheets, and local third-party licence notices.
-- [ ] Record rollback steps and a simple production-path monitoring procedure.
+- [x] Document rollback steps and a simple production-path monitoring procedure in [OPERATIONS.md](OPERATIONS.md); production exercise evidence will be added to the execution ledger.
 
 ## Phase 2 — Area comparison
 
@@ -38,11 +38,11 @@ The next larger data addition is an opt-in business directory overlay, starting 
 
 ## Shared Places catalogue
 
-Merged PR #4 adds the shared Places migration, bounded importer and a two-record Sydney Wikidata snapshot. Its PR describes the database migration, RLS/grant checks and importer fixtures as passing on the existing Jesicat Platform. This is separate from the static geography/Census atlas and from end-user authentication. The current connected Supabase list exposes only Quiver, so verify access to the claimed Platform project before further database changes; never substitute Quiver.
+Merged PR #4 adds the shared Places migration, bounded importer and a two-record Sydney Wikidata snapshot. Its PR describes the database migration, RLS/grant checks and importer fixtures as passing on the existing Jesicat Platform. This is separate from the static geography/Census atlas and from end-user authentication. The Supabase dashboard identifies Jesicat Platform (`ajznuoleavjrvzyfucvs`) under Jesicat Industries. A read-only dashboard query confirmed `locus.places` exists, has RLS enabled, and contains the expected two pilot records. The Supabase connector separately lists only Quiver (`rvflotbyhkxymmvyhpgo`); its API returns permission denied for Platform, so do not use it or substitute Quiver. No database writes were made.
 
 ## Definition of done for the current readiness pass
 
-Production workbook downloads, public visibility label, and the merged area-comparison flow passed on 14 Dec. Remaining readiness gaps: upload network trace and session cleanup, other mobile widths, full accessibility/performance checks, source/licence evidence, shared Places database access reconciliation, and rollback/monitoring. Upload privacy remains unverified.
+Production workbook downloads, public visibility label, and the merged area-comparison flow passed on 14 Dec. Remaining readiness gaps: upload network trace and session cleanup, other mobile widths, full accessibility/performance checks, source/licence evidence. Upload privacy, full accessibility/responsive review, performance measurement and comparison-CSV capture are intentionally deferred to the later handover check. The dashboard/connector project mismatch is documented; dashboard access is verified and no Locus database writes were made.
 
 ## Scope boundary
 
