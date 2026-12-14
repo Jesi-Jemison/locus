@@ -228,7 +228,7 @@
       $('compareExport').dataset.boundary = profiles[0].profile.boundary_year;
       $('compareExport').dataset.year = profiles[0].profile.year;
       $('compareExport').dataset.label = metric.label;
-      $('compareOutput').scrollIntoView({block:'nearest',behavior:'smooth'});
+      $('compareOutput').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     }).catch(error => {
       $('compareStatus').textContent = 'Could not compare these areas: ' + error.message;
       $('compareOutput').hidden = true;
