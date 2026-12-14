@@ -1,7 +1,7 @@
 # Locus execution ledger
 
-**Updated:** 14 December 2026, 15:18 Australia/Sydney  
-**Phase 1:** partly complete; release blockers remain  
+**Updated:** 14 December 2026, 16:00 Australia/Sydney  
+**Phase 1:** operations and database-access checks being closed; source/licence and deferred handover gates remain  
 **Phase 2:** area comparison merged and production smoke-tested  
 **Production source:** `2e223cfc383195a23925f5fb3a72be69ac722625` (Vercel READY)
 
@@ -25,8 +25,8 @@ Outstanding blockers:
 2. **Responsive/accessibility:** the earlier 390 px profile-table fix is verified. Other widths, keyboard/screen-reader use, contrast, reduced motion and error states are not fully checked; this run's browser API did not provide viewport resizing.
 3. **Performance:** no repeatable desktop/mobile measurements were available through the browser interface.
 4. **Source rights:** see `docs/ASSET_INVENTORY.md` for unresolved AEC derivative notice/acceptance, Mosaic/Helix rights/vintage, ABS DataPack product terms, exact NSW layer terms, workbook source sheets and vendor notices.
-5. **Supabase access:** the connector shows Quiver (`rvflotbyhkxymmvyhpgo`), not the Jesicat Platform project cited by PR #4. Do not use Quiver; Platform access remains unverified.
-6. **Operations:** rollback steps, monitoring and handover need documenting and an exercise.
+5. **Supabase access reconciliation:** the Supabase dashboard shows Jesicat Platform (`ajznuoleavjrvzyfucvs`) under Jesicat Industries. Read-only SQL verified the `locus.places` table in private schema `locus`, RLS enabled, and 2 rows. There are no RLS policies on this table. No database writes were made. The Supabase connector exposes only Quiver (`rvflotbyhkxymmvyhpgo`) in Shirewood Forest Archers; `get_project` for Platform returns permission denied. Use the dashboard for authorized Platform inspection and never substitute Quiver. The plugin account/connection mismatch remains an integration limitation.
+6. **Operations:** rollback/monitoring runbook added at `docs/OPERATIONS.md`; the production rehearsal is being carried out between documentation-only deployments.
 
 These gaps mean Phase 1 cannot be marked complete, and Locus is not V1 beta-ready.
 
@@ -42,13 +42,13 @@ These gaps mean Phase 1 cannot be marked complete, and Locus is not V1 beta-read
 
 ## Remaining work
 
-1. Capture and inspect the comparison CSV; test keyboard, narrow-screen and assistive-technology behavior.
-2. Use a browser with network tracing to verify upload privacy and cleanup.
-3. Close rights, Platform Supabase access, performance and operational rollback/monitoring gates.
+1. Close source/licence evidence in `docs/ASSET_INVENTORY.md` before beta.
+2. At the later handover check, inspect upload privacy/session cleanup with network tracing; complete accessibility, keyboard, screen-reader, responsive-width and performance reviews; capture the comparison CSV for independent content inspection.
+3. Track the Supabase connector account mismatch separately; the correct Platform project was verified in the dashboard and no database changes were needed.
 4. Continue organization-directory research only with sourced, dated, reuse-cleared records; do not call any partial list comprehensive.
 5. Account integration is separate new scope; the Places catalogue is not authentication. No approved identity provider or isolation plan has been verified.
 6. The requested T+4/T+6/T+8/T+12 automations are not active; lookup returned no Locus task IDs.
 
 ## Recovery
 
-Read this ledger first, then verify GitHub `main`, the current Vercel deployment and the production alias. Resume the remaining Phase 1 gates; do not claim readiness from a successful deployment alone. Never use Quiver for Locus.
+Read this ledger first, then verify GitHub `main`, the current Vercel deployment and the production alias. Resume source/licence gates; retain privacy, accessibility, performance and CSV checks for the later handover review. Do not claim beta readiness from a successful deployment alone. Never use Quiver for Locus.
