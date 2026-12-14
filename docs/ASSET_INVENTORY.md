@@ -74,3 +74,10 @@ This checkpoint documents what is in Git, what public source-provider terms say,
 - A controlled merge to main produced a READY Vercel production deployment, confirming the GitHub-to-Vercel deployment path.
 - A synthetic one-row CSV was loaded in the preview Business lists UI and appeared as one pending record. The file input handler reads the selected file via browser-side arrayBuffer(). A full network trace and session-cleanup check were not completed, so the browser-only privacy statement remains unverified.
 - All source/licence gates in the audit above remain open until supporting source notices, terms, permissions, and vintages are recorded. In particular: AEC derivative-product notice and acceptance evidence; Mosaic/Helix redistribution rights and vintage; ABS DataPack product licence; exact NSW layer terms; workbook notices; and bundled third-party licence texts.
+
+## Shared places pilot assets
+
+| Asset | Provenance and rights | Release evidence |
+| --- | --- | --- |
+| [Sydney Wikidata extract](../data/places/sydney-wikidata.csv) | Manually selected structured label and coordinate facts from Q54489 and Q690242. CC0-1.0. Category and region labels added by Locus. | Import 1, Jesicat Platform. Reviewed 14 December 2026. |
+| [Sydney v1 catalogue](../data/places/sydney-v1.json) | Exported canonical UUIDs with source date, provider IDs, licence and attribution. | Two records. Shared database RLS and role denials verified. |
