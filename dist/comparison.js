@@ -94,6 +94,7 @@
       : '<li class="comparison-empty">No areas selected yet.</li>';
     $('compareSelected').querySelectorAll('[data-compare-remove]').forEach(button => button.onclick = () => removeArea(button.dataset.compareRemove));
     $('compareSelectedCount').textContent = chosen.length + ' of 4 selected';
+    $('compareClear').disabled = chosen.length === 0;
     $('compareExport').disabled = chosen.length < 2 || compareBusy;
   }
 
