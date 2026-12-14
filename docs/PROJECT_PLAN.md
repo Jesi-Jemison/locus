@@ -35,7 +35,7 @@ After comparison, the next larger data addition is an opt-in business directory 
 
 ## Definition of done for the current readiness pass
 
-Core production paths work on desktop and mobile; production downloads are verified; upload handling and privacy behavior are verified; accessibility and performance issues are addressed; source attribution and redistribution rights are documented; and rollback steps are usable. The site is already live, so this is readiness for updates and broader beta promotion, not a domain launch. Remaining: upload trace/cleanup, accessibility/performance, source/licence evidence, shared Places DB access reconciliation and rollback/monitoring.
+Production workbook downloads passed on 14 Dec. The current readiness gaps are upload network trace and session cleanup, other mobile layouts, accessibility/performance, source/licence evidence, shared Places database access reconciliation, and rollback/monitoring. Upload privacy remains unverified.
 
 ## Scope boundary
 
