@@ -40,3 +40,7 @@ After the readiness checks, add an area comparison view for two to four selected
 ## Scope boundary
 
 These notes describe the deployed architecture and verification plan. They do not authorize changing production data, application code or deployment settings.
+
+## Shared places
+
+The separate [Locus places catalogue](PLACES.md) runs on the existing Jesicat Platform Supabase project. A bounded, operator-run import preserves provider IDs and licences. Reviewed v1 snapshots carry stable Locus UUIDs for Elsewhere and other JesicatOS apps. The existing static geography and Census application remains on its current deployment path. Private notes, visits, collections and photographs stay with their owning apps.

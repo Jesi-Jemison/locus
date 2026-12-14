@@ -11,3 +11,12 @@
 | 5. Maintenance | P2 · planned | Keep geography vintage, attribution, asset licences, privacy notices and performance limits current. |
 
 **Immediate next action:** finish the upload privacy trace, accessibility/performance review, production download retest, and source/licence gates. Then document rollback and monitoring before starting area comparison.
+
+## Shared places catalogue
+
+1. Sydney pilot complete in the shared database. The versioned snapshot contains two CC0 Wikidata places with canonical IDs and source evidence.
+2. Next, prepare a bounded Greater Sydney Overture extract. Check the release field licences, notices, exact filter counts, conflicts and Supabase usage before importing. Assess NSW heritage and government layers separately.
+3. Publish reviewed regional snapshots and verify each consuming app's reference handling. Assess a scoped query service if snapshots are insufficient.
+4. Evaluate licensed regional PMTiles and MapLibre using existing hosting or the future home server. Verify egress and attribution before enablement.
+
+See the [catalogue runbook](docs/PLACES.md). Additional recurring API budget is AUD $0.
