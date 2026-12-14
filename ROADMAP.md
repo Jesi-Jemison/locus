@@ -5,12 +5,12 @@
 | Milestone | Priority / status | Deliverables and acceptance evidence |
 | --- | --- | --- |
 | 1. Close release readiness | P0 · in progress | Mobile profile overflow fixed and preview-verified at 390px; PR #5 corrected the stale public label and production now reads “Public atlas”; NSW and Australia workbook downloads verified including manifest digest. Still inspect other narrow widths, accessibility and load performance; complete upload privacy/network and session-cleanup checks. |
-| 2. Data and deployment verification | P0 · partly verified | Controlled merge-to-production path verified; PR #4's shared Places migration/import and RLS/grant checks are recorded in its PR. Production workbook download sizes and digest passed on 14 Dec. Source redistribution evidence, Places database access reconciliation, and rollback/monitoring notes remain open. |
+| 2. Data and deployment verification | P0 · partly verified | Controlled merge-to-production path verified; PR #4's shared Places migration/import and RLS/grant checks are recorded in its PR. Production workbook download sizes and digest passed on 14 Dec. Source redistribution evidence remains open. Jesicat Platform database access is confirmed through its Supabase dashboard; the connected Supabase tool is authenticated to a different account/project. Rollback and monitoring are documented in [the operations runbook](docs/OPERATIONS.md) and await a production rehearsal. |
 | 3. Area comparison | P1 · merged and production smoke-verified (PR #6) | Production supports 2–4 same-type SAL/SA4 comparisons using 2021 measures, source/vintage, denominators and caveats; charts and full table passed manual checks. CSV action is wired; the downloaded file was not captured for independent content inspection. |
 | 4. Ecosystem integrations | P2 · gated | Use Locus as reference geography for other apps only through a documented, versioned interface. Do not duplicate Census datasets or expose user-uploaded business lists. |
 | 5. Maintenance | P2 · planned | Keep geography vintage, attribution, asset licences, privacy notices and performance limits current. |
 
-**Immediate next action:** verify the comparison CSV file contents with a browser/download capture; continue upload privacy, accessibility/performance, source/licence and rollback/monitoring gates independently. Reconcile access to the shared Places database.
+**Immediate next action:** rehearse Vercel rollback between adjacent documentation-only deployments and record the result; retain upload privacy, accessibility and performance checks for the later handover review. Close remaining source/licence evidence before beta.
 
 ## Shared places catalogue
 
