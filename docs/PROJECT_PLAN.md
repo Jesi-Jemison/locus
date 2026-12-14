@@ -33,6 +33,10 @@ After the release-readiness fixes and verification, build an **area comparison**
 
 After comparison, the next larger data addition is an opt-in business directory overlay, starting with a sourced and reviewed Sydney contractor/developer dataset. Keep each organization record source-labelled and date-stamped, and support filtering and spreadsheet export.
 
+## Shared Places catalogue
+
+Merged PR #4 adds the shared Places migration, bounded importer and a two-record Sydney Wikidata snapshot. Its PR describes the database migration, RLS/grant checks and importer fixtures as passing on the existing Jesicat Platform. This is separate from the static geography/Census atlas and from end-user authentication. The current connected Supabase list exposes only Quiver, so verify access to the claimed Platform project before further database changes; never substitute Quiver.
+
 ## Definition of done for the current readiness pass
 
 Production workbook downloads passed on 14 Dec. The current readiness gaps are upload network trace and session cleanup, other mobile layouts, accessibility/performance, source/licence evidence, shared Places database access reconciliation, and rollback/monitoring. Upload privacy remains unverified.
