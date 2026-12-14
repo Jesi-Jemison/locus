@@ -10,7 +10,7 @@
 - Vercel production alias: https://locus.jesicat.online; latest known source commit above; deployment state READY.
 - Merged application fix: PR #3, commit 50711540976ac671027aa8445153bd2217513858, fixed 390 px profile table overflow; preview layout verified.
 - Branches: main, stale fix/mobile-profile-table-overflow; no open PRs at last check.
-- Preview downloads: NSW 11,251,365 bytes; Australia 27,024,583 bytes, SHA-256 matches manifest (053bcbf3d4e4eaa0a3295a9fe3372d42101bbdbd388d4dbd20c4e99d6f5fd597). Production retest remains open.
+- Production download test on 14 Dec: NSW 11,251,365 bytes; Australia 27,024,583 bytes, SHA-256 matches manifest (053bcbf3d4e4eaa0a3295a9fe3372d42101bbdbd388d4dbd20c4e99d6f5fd597).
 - Shared Places: PR #4 adds migration 20261214025833, bounded importer and two-record Sydney Wikidata snapshot. The PR description reports migration/import/RLS/grant and fixture tests passed on the existing Jesicat Platform. The current connected Supabase list exposes only Quiver (rvflotbyhkxymmvyhpgo); it is not Locus and must not be used. Access to the Platform project needs reconciliation.
 - Locus is a static app from dist/; roadmap's next feature is area comparison.
 
@@ -31,7 +31,7 @@
 ## Release state
 - Implemented and merged: five themes, national map/profiles/overlays/downloads as in current product, plus the mobile overflow fix.
 - Tested: preview mobile fix; production NSW and Australia workbook downloads, including manifest digest; live synthetic upload row.
-- Deployed: latest known main commit is READY on Locus production.
+- Deployed: docs-only updates triggered a READY Locus production deployment; final source SHA should be rechecked after the last doc update.
 - Not yet operationally verified: upload network/privacy behavior; account integration; accessibility/performance; source rights; rollback/monitoring.
 - Version 1.0 live beta: not ready / not claimed.
 
