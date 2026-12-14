@@ -1,6 +1,6 @@
 # Locus — Project Scope
 
-**Reviewed:** 2026-12-04. The product is already deployed publicly at [locus.jesicat.online](https://locus.jesicat.online). This document describes the current scope and next work; it is not a greenfield build plan.
+**Reviewed:** 2026-12-14. The product is already deployed publicly at [locus.jesicat.online](https://locus.jesicat.online). This document describes the current scope and next work; it is not a greenfield build plan.
 
 ## Purpose
 
@@ -10,11 +10,11 @@ An interactive Australian geographic and demographic atlas for exploring localit
 
 The repository contains a static deployable site in `dist/`, including map layers, demographic files, vendor assets, and downloadable methodology and source notes. Preserve its relative asset paths and directory layout. The site currently has Explore, Area profiles, Business lists, Overlay studio and Data & downloads views, with five selectable themes.
 
-The upload interface describes visitor-supplied business lists as browser-session data. Confirm network and persistence behaviour before treating that privacy statement as verified.
+PR #3 fixed the 390 px profile-table overflow. Production workbook downloads passed on 14 Dec. The upload interface describes visitor-supplied business lists as browser-session data; a synthetic CSV loaded in the live UI, but network trace and session cleanup remain unverified.
 
 ## Current release-readiness work
 
-The domain and Vercel production deployment are live. Continue with the verification items in [PROJECT_PLAN.md](PROJECT_PLAN.md): fix mobile profile horizontal overflow; verify downloads and upload handling; review accessibility and performance; establish deployment-trigger and rollback behaviour; and close the data/software source gates in [ASSET_INVENTORY.md](ASSET_INVENTORY.md).
+The domain and Vercel production deployment are live. The mobile profile overflow and production download checks are complete. Continue the remaining verification in [PROJECT_PLAN.md](PROJECT_PLAN.md): upload network/runtime and session cleanup; other mobile layouts; accessibility/performance; rollback/monitoring; and data/software source gates in [ASSET_INVENTORY.md](ASSET_INVENTORY.md).
 
 ## Next product augmentation
 
@@ -32,4 +32,4 @@ Retain source labels, vintage and territorial geographies from bundled source no
 
 ## Scope boundary
 
-This scope records the current product and proposed sequence. It does not authorize a public data change, production code change or deployment by itself.
+The 14 Dec autonomous execution request authorizes safe development and release work. It does not authorize bypassing data rights, security controls, platform approval, or cost confirmation. The execution pack introduces end-user account integration as new scope; the shared Places catalogue is separate.
