@@ -1,10 +1,10 @@
 # Locus — Project Plan and Current Status
 
-**Status reviewed:** 2026-12-14, 15:08 Australia/Sydney. Locus is deployed at its custom domain. Phase 1 readiness remains partly blocked; a working area-comparison slice is under review in PR #6.
+**Status reviewed:** 2026-12-14, 15:18 Australia/Sydney. Locus is deployed at its custom domain. The Phase 2 area-comparison feature has merged and passed production smoke checks. Phase 1 readiness remains partly blocked.
 
 ## What is live
 
-- The production site is [locus.jesicat.online](https://locus.jesicat.online). Vercel reports the production deployment READY at commit `e800ac5f00b696ac0e56e022442ff7222eedb994`. The live UI shows “Public atlas”; PR #5 corrected the stale “Private workspace” label.
+- The production site is [locus.jesicat.online](https://locus.jesicat.online). Vercel reports the production deployment READY at commit `2e223cfc383195a23925f5fb3a72be69ac722625`. The live UI shows “Public atlas”; PR #5 corrected the stale “Private workspace” label.
 - The current app includes the locality map, area profiles, business-list tools, overlay studio, downloads and five visual themes.
 - The live review confirmed the map, locality search, theme switching, a Newtown SAL profile and the Sydney - City and Inner South SA4 profile.
 - PR #3 fixed the 390 px profile-table overflow; preview verification showed the table scrolls inside its panel while the page stays within the viewport.
@@ -19,7 +19,7 @@
 - [x] Correct the stale public visibility label in PR #5 and verify “Public atlas” on production.
 - [ ] Complete a browser network trace for business-list uploads and verify session cleanup. A template-valid synthetic CSV appeared as one pending row in the live UI; the browser inspection API did not expose request/resource traces, so runtime privacy remains unverified.
 
-## Phase 2 — Release readiness
+## Remaining release-readiness checks
 
 - [x] Fix the mobile profile horizontal overflow at 390 px; preview verification confirms the table scrolls within its own container.
 - [ ] Review other small-screen layouts. The browser automation interface used for this run did not expose a viewport-resize control.
@@ -28,11 +28,13 @@
 - [ ] Complete the source and licence gates in [ASSET_INVENTORY.md](ASSET_INVENTORY.md), especially AEC terms and notices, Mosaic/Helix redistribution rights and vintages, ABS DataPack licensing evidence, exact NSW layer terms, workbook source sheets, and local third-party licence notices.
 - [ ] Record rollback steps and a simple production-path monitoring procedure.
 
+## Phase 2 — Area comparison
+
+PR #6 is merged and deployed in production. Manual checks passed for Newtown vs Parramatta and two/four SA4 comparisons, age and household-income measures, and the partial Australian citizenship caveat. Production rendered the comparison chart and 11-row data table. The CSV control is active; the current browser interface cannot capture the downloaded file for byte/content verification.
+
 ## Next product augmentation
 
-A first **area comparison** implementation is in PR #6 and its Vercel preview is READY. Manual preview checks confirmed two locality comparisons, two and four SA4 comparisons, age and household-income measures, and the partial Australian citizenship caveat. Table and chart rendered; CSV action is wired but the browser did not expose the downloaded file for content verification. Merge and production verification are still pending.
-
-After comparison, the next larger data addition is an opt-in business directory overlay, starting with a sourced and reviewed Sydney contractor/developer dataset. Keep each organization record source-labelled and date-stamped, and support filtering and spreadsheet export.
+The next larger data addition is an opt-in business directory overlay, starting with a sourced and reviewed Sydney contractor/developer dataset. Keep each organization record source-labelled and date-stamped, and support filtering and spreadsheet export.
 
 ## Shared Places catalogue
 
@@ -40,7 +42,7 @@ Merged PR #4 adds the shared Places migration, bounded importer and a two-record
 
 ## Definition of done for the current readiness pass
 
-Production workbook downloads and the public visibility label passed on 14 Dec. The current readiness gaps are upload network trace and session cleanup, other mobile layouts, accessibility/performance, source/licence evidence, shared Places database access reconciliation, and rollback/monitoring. Upload privacy remains unverified. PR #6 is preview-verified, not merged or production-tested.
+Production workbook downloads, public visibility label, and the merged area-comparison flow passed on 14 Dec. Remaining readiness gaps: upload network trace and session cleanup, other mobile widths, full accessibility/performance checks, source/licence evidence, shared Places database access reconciliation, and rollback/monitoring. Upload privacy remains unverified.
 
 ## Scope boundary
 
