@@ -81,3 +81,13 @@ This checkpoint documents what is in Git, what public source-provider terms say,
 | --- | --- | --- |
 | [Sydney Wikidata extract](../data/places/sydney-wikidata.csv) | Manually selected structured label and coordinate facts from Q54489 and Q690242. CC0-1.0. Category and region labels added by Locus. | Import 1, Jesicat Platform. Reviewed 14 December 2026. |
 | [Sydney v1 catalogue](../data/places/sydney-v1.json) | Exported canonical UUIDs with source date, provider IDs, licence and attribution. | Two records. Shared database RLS and role denials verified. |
+
+
+## Verification update — 2026-12-14
+
+- Production Australia workbook download succeeded at 27,024,583 bytes. Its SHA-256 (`053bcbf3d4e4eaa0a3295a9fe3372d42101bbdbd388d4dbd20c4e99d6f5fd597`) matched the manifest.
+- Production NSW workbook download succeeded at 11,251,365 bytes.
+- A template-valid synthetic CSV loaded in the production Business lists UI as one pending record. No real user or business data was used.
+- The available browser inspection API did not expose a network/resource trace. The browser-only upload privacy statement and session cleanup therefore remain unverified.
+- Merged PR #4 adds a separate Places catalogue and two-record Sydney Wikidata snapshot, with its PR reporting migration, RLS/grant and fixture checks on the existing Jesicat Platform. The connected Supabase account exposed only Quiver on this review; do not use Quiver for Locus. Reconcile access to the claimed Platform project before further database changes.
+- The data licence/reuse gates in this audit remain open until their required notices, terms, permissions, and source vintages are recorded. PR #4's CC0 pilot records do not clear unrelated atlas data rights.
