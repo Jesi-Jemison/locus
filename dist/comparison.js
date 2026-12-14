@@ -63,9 +63,6 @@
       $('compareStatus').textContent = 'A comparison can include up to four areas. Remove one to add another.';
       return;
     }
-    if (chosen.length >= 1 && chosen.length < 4) {
-      // The minimum of two is enforced at render/export time.
-    }
     const row = (censusIndex.geographies[compareType()] || []).find(item => item.code === code);
     if (!row || chosen.some(item => keyFor(item) === compareType() + ':' + code)) return;
     chosen.push({...row, type: compareType()});
@@ -103,7 +100,6 @@
 
   function renderMetricChoices() {
     const previous = $('compareMetric').value;
-    const metricMap = new Map();
     if (chosen.length) {
       const row = chosen[0];
       const shardFile = row.type === 'SAL' ? 'SAL_' + row.state + '.json.gz' : 'SA4.json.gz';
