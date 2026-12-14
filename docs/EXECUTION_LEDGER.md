@@ -7,9 +7,9 @@
 ## Current verified state
 - Repository: https://github.com/Jesi-Jemison/locus; public; default branch main.
 - PR #4 merged 14 Dec: 4644710fcbd7459436172fa355eb1692bfd30d13 (“Add the shared Locus places catalogue and Sydney pilot”). Latest verified production source before this session's documentation updates was c9716052839e384dfb3744add31cb2d708977511, READY on the custom domain; later documentation-only commits are expected to trigger Vercel.
-- Vercel production alias: https://locus.jesicat.online; latest known source commit above; deployment state READY.
+- Vercel production alias: https://locus.jesicat.online; last verified source commit b7b0074d850c0e5246df9ed52066aa9e5f1e218c; deployment state READY.
 - Merged application fix: PR #3, commit 50711540976ac671027aa8445153bd2217513858, fixed 390 px profile table overflow; preview layout verified.
-- Branches: main, stale fix/mobile-profile-table-overflow; no open PRs at last check.
+- Branches: main plus merged/stale fix/mobile-profile-table-overflow and sprint/shared-places branches; no open PRs at last check.
 - Production download test on 14 Dec: NSW 11,251,365 bytes; Australia 27,024,583 bytes, SHA-256 matches manifest (053bcbf3d4e4eaa0a3295a9fe3372d42101bbdbd388d4dbd20c4e99d6f5fd597).
 - Shared Places: PR #4 adds migration 20261214025833, bounded importer and two-record Sydney Wikidata snapshot. The PR description reports migration/import/RLS/grant and fixture tests passed on the existing Jesicat Platform. The current connected Supabase list exposes only Quiver (rvflotbyhkxymmvyhpgo); it is not Locus and must not be used. Access to the Platform project needs reconciliation.
 - Locus is a static app from dist/; roadmap's next feature is area comparison.
@@ -31,7 +31,7 @@
 ## Release state
 - Implemented and merged: five themes, national map/profiles/overlays/downloads as in current product, plus the mobile overflow fix.
 - Tested: preview mobile fix; production NSW and Australia workbook downloads, including manifest digest; live synthetic upload row.
-- Deployed: docs-only updates triggered a READY Locus production deployment; final source SHA should be rechecked after the last doc update.
+- Deployed: latest verified docs-only commit b7b0074d850c0e5246df9ed52066aa9e5f1e218c is READY on production. Verify the new ledger commit deployment after this update.
 - Not yet operationally verified: upload network/privacy behavior; account integration; accessibility/performance; source rights; rollback/monitoring.
 - Version 1.0 live beta: not ready / not claimed.
 
