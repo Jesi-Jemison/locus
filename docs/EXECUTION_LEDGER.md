@@ -1,6 +1,6 @@
 # Locus execution ledger
 
-**Updated:** 14 December 2026, 14:06 Australia/Sydney  
+**Updated:** 14 December 2026, 14:15 Australia/Sydney
 **Execution phase:** Phase 1 foundations/readiness (active in this chat)  
 **T0:** approximately 14 December 2026, 13:58 Australia/Sydney
 
@@ -15,11 +15,12 @@
 - Locus is a static app from dist/; roadmap's next feature is area comparison.
 
 ## This run
-- Created seven project-specific prompts under locus-autonomous-release-pack/ and intended ZIP.
+- Created seven project-specific prompts under locus-autonomous-release-pack/ and ZIP.
 - Scheduling: exact timezone-anchored runs at T+4h, T+6h, T+8h and T+12h were submitted with suggested-create mode. The app rendered approval cards, but no active Locus automations were returned by the task lookup. Not scheduled/active yet; no task IDs. Direct active creation rejected DTSTART; start-time omission had no future run. Do not claim automation is active. If the user accepts the cards, recheck IDs/times/status.
-- Phase 1 code implementation: not started in this run yet. Current activity is pack and readiness preparation.
+- Phase 1 checks completed this run: production Australia workbook downloaded at 27,024,583 bytes with SHA-256 053BCBF3D4E4EAA0A3295A9FE3372D42101BBDBD388D4DBD20C4E99D6F5FD597 (manifest match); production NSW workbook downloaded at 11,251,365 bytes. A template-valid synthetic CSV loaded as 1 pending business record in the production UI. No real data was used.
+- Upload network trace remains incomplete: browser inspection API did not expose performance/resource entries or a network panel. The on-page privacy statement and local arrayBuffer() code path are not runtime proof.
 - No database schema or project changes made.
-- No app code changes made.
+- No app code changes made; this session made a docs-only ledger commit.
 
 ## Outstanding and blockers
 1. Production retest of NSW and Australia workbook downloads and reconstructed file digest.
