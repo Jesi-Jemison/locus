@@ -1,39 +1,48 @@
 # Locus execution ledger
 
-**Updated:** 14 December 2026, 14:36 Australia/Sydney
-**Execution phase:** Phase 1 foundations/readiness (active in this chat)  
+**Updated:** 14 December 2026, 14:45 Australia/Sydney  
+**Execution phase:** Phase 1 foundations/readiness  
 **T0:** approximately 14 December 2026, 13:58 Australia/Sydney
 
 ## Current verified state
-- Repository: https://github.com/Jesi-Jemison/locus; public; default branch main.
-- PR #4 merged 14 Dec: 4644710fcbd7459436172fa355eb1692bfd30d13 (“Add the shared Locus places catalogue and Sydney pilot”). Latest verified production source before this session's documentation updates was c9716052839e384dfb3744add31cb2d708977511, READY on the custom domain; later documentation-only commits are expected to trigger Vercel.
-- Vercel production alias: https://locus.jesicat.online; last verified source commit b7b0074d850c0e5246df9ed52066aa9e5f1e218c; deployment state READY.
-- Merged application fix: PR #3, commit 50711540976ac671027aa8445153bd2217513858, fixed 390 px profile table overflow; preview layout verified.
-- Branches: main plus merged/stale fix/mobile-profile-table-overflow and sprint/shared-places branches; no open PRs at last check.
-- Production download test on 14 Dec: NSW 11,251,365 bytes; Australia 27,024,583 bytes, SHA-256 matches manifest (053bcbf3d4e4eaa0a3295a9fe3372d42101bbdbd388d4dbd20c4e99d6f5fd597).
-- Shared Places: PR #4 adds migration 20261214025833, bounded importer and two-record Sydney Wikidata snapshot. The PR description reports migration/import/RLS/grant and fixture tests passed on the existing Jesicat Platform. The current connected Supabase list exposes only Quiver (rvflotbyhkxymmvyhpgo); it is not Locus and must not be used. Access to the Platform project needs reconciliation.
-- Locus is a static app from dist/; roadmap's next feature is area comparison.
 
-## This run
-- Created seven project-specific prompts under locus-autonomous-release-pack/ and ZIP.
-- Scheduling: exact timezone-anchored runs at T+4h, T+6h, T+8h and T+12h were submitted with suggested-create mode. The app rendered approval cards, but no active Locus automations were returned by task lookup. Not scheduled/active yet; no task IDs. Direct active creation rejected DTSTART; start-time omission had no future run. Do not claim automation is active. The user must accept the schedule cards; then recheck IDs/times/status.
-- Phase 1 checks completed this run: production Australia workbook downloaded at 27,024,583 bytes with SHA-256 053BCBF3D4E4EAA0A3295A9FE3372D42101BBDBD388D4DBD20C4E99D6F5FD597 (manifest match); production NSW workbook downloaded at 11,251,365 bytes. A template-valid synthetic CSV loaded as 1 pending business record in the production UI. No real data was used.
-- Upload network trace remains incomplete: browser inspection API did not expose performance/resource entries or a network panel. The on-page privacy statement and local arrayBuffer() code path are not runtime proof.
-- No database schema or project changes made in this session; PR #4's previously merged catalogue migration/import is reported in its PR.
-- No app code changes made in this session; documentation and execution-pack work only.
+- Repository: [Jesi-Jemison/locus](https://github.com/Jesi-Jemison/locus), public; default branch `main`.
+- PR #4 merged: `4644710fcbd7459436172fa355eb1692bfd30d13`, shared Places catalogue, bounded importer and two-record Sydney snapshot. The PR reports migration/import/RLS/grant and fixture checks passed on Jesicat Platform.
+- PR #5 merged: `acfaef649288c6406c703aafe1719114482c0bfd`, fixes the stale public-facing “Private workspace” label.
+- Production alias [locus.jesicat.online](https://locus.jesicat.online) points to the PR #5 deployment; Vercel state READY. Live browser check on 14 Dec confirmed the label reads “Public atlas”.
+- PR #3 remains the responsive profile-table fix (`50711540976ac671027aa8445153bd2217513858`); its preview was verified at 390 px.
+- Production downloads on 14 Dec: NSW workbook 11,251,365 bytes; Australia workbook 27,024,583 bytes, SHA-256 `053bcbf3d4e4eaa0a3295a9fe3372d42101bbdbd388d4dbd20c4e99d6f5fd597` matches the manifest.
+- A synthetic template-valid CSV appeared as one pending Business Lists record. No real user data was used.
+- The connected Supabase account exposes only Quiver (`rvflotbyhkxymmvyhpgo`). Do not use it for Locus. PR #4's Platform database assertions are not independently verifiable through the current connection.
+- The atlas is a static app built from `dist/`; area comparison is the next feature in the roadmap.
 
-## Outstanding and blockers
-1. Upload privacy: a full network trace and session-cleanup verification remain open. The browser inspection API did not expose resource/network entries; browser-side arrayBuffer() parsing is not runtime proof.
-2. Accessibility/performance/multiple mobile widths.
-4. Source/redistribution gates from docs/ASSET_INVENTORY.md: AEC derivative notice and acceptance evidence; Mosaic/Helix rights and vintage; ABS DataPack product terms; exact NSW layer terms; workbook notices; third-party license texts.
-5. End-user account integration is newly introduced by the execution-pack objective; the shared Places catalogue is not authentication. No approved shared identity provider/sign-in flow has been verified. The PR-reported Jesicat Platform Supabase project is not visible in the connected project list; Quiver is unrelated. No paid resource may be created without cost confirmation and required organization decision.
+## Work completed in this run
 
-## Release state
-- Implemented and merged: five themes, national map/profiles/overlays/downloads as in current product, plus the mobile overflow fix.
-- Tested: preview mobile fix; production NSW and Australia workbook downloads, including manifest digest; live synthetic upload row.
-- Deployed: latest verified docs-only commit b7b0074d850c0e5246df9ed52066aa9e5f1e218c is READY on production. Verify the new ledger commit deployment after this update.
-- Not yet operationally verified: upload network/privacy behavior; account integration; accessibility/performance; source rights; rollback/monitoring.
-- Version 1.0 live beta: not ready / not claimed.
+- Created the seven project-specific phase/recovery prompts, execution index and persistent ledger in this pack, plus a ZIP download.
+- Reconciled repository docs and roadmap with evidence from PR #4, production workbook downloads, privacy-check limitations and scope for account integration.
+- Merged PR #5 to correct the stale “Private workspace” label. Production deployment is READY and the live label is verified as “Public atlas”. This is a small copy fix; it does not implement area comparison or account integration.
+- Phase 1 verified production downloads and synthetic CSV UI flow. Upload network trace and data/session cleanup remain unverified because the browser inspection tools exposed no network/resource panel.
+- Scheduling is **not active**. Earlier attempts rendered approval cards, but automation lookup found no Locus task IDs or active schedules at 14:45. Do not treat the requested T+4/T+6/T+8/T+12 runs as scheduled until IDs and times are verified.
+
+## Outstanding work and blockers
+
+1. Verify whether CSV contents leave the browser and whether temporary data is cleared after reload/tab close. Use a browser environment with a network trace; do not use real data.
+2. Test mobile widths beyond 390 px, keyboard and screen-reader operation, contrast, reduced motion, error states and performance.
+3. Close source and redistribution gates in `docs/ASSET_INVENTORY.md`: AEC derivative notice/acceptance; Mosaic/Helix rights and vintage; ABS DataPack terms; exact NSW layer terms; workbook source notices; third-party license texts.
+4. Reconcile authorized access to the shared Jesicat Platform Supabase project. Do not substitute Quiver.
+5. End-user account integration is new scope; the Places catalogue is not login/authentication. Confirm the approved identity provider, tenancy and data isolation approach before implementation.
+6. Implement locality/SA4 area comparison with source labels, denominators, graphs, accessible table and CSV export. This feature remains outstanding.
+7. Establish rollback, monitoring, support and release handover steps. Version 1.0 live beta is not ready or claimed.
+8. Scheduler: approval/activation path is unresolved. If schedules are not enabled, use the phase prompts manually and record that the autonomous schedule was not created.
+
+## Next executable steps
+
+1. Start Phase 2 from `02_PHASE_2_CORE_DEVELOPMENT.md` after verifying current `main`, branches, PRs and Vercel state.
+2. Continue independent accessibility and rights checks while seeking a browser with network inspection for the upload privacy gate.
+3. Build area comparison as a focused feature branch/PR with tests and provenance; do not describe it as complete until verified.
+4. Update this ledger with exact evidence after each phase; never infer completion from a roadmap or deployment status alone.
 
 ## Recovery instructions
-Read this ledger, current GitHub state, Vercel alias/deployment and prompt pack index before new work. Do not use Quiver. Continue the safest outstanding P0 check, log environment and exact evidence, commit meaningful changes only after scoped verification, and update this ledger in the same session. If a task requires user interaction or access unavailable here, keep independent work moving and record the precise action required.
+
+Read this ledger and the execution index first. Recheck GitHub `main`, PRs, branches and production alias before editing. Do not use Quiver. Resume the safest outstanding work, preserve active changes, and record each gate with evidence, owner/action needed and checkpoint. Keep the public site operational while account integration is unresolved; do not claim beta readiness until all release gates are closed.
+
