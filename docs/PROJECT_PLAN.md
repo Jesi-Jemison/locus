@@ -1,6 +1,6 @@
 # Locus — Project Plan and Current Status
 
-**Status reviewed:** 2026-12-14, 16:00 Australia/Sydney. Locus is deployed at its custom domain. Phase 2 area comparison is merged and production-smoke-tested. Supabase dashboard access to Jesicat Platform is confirmed; rollback/monitoring rehearsal is being completed. Privacy, accessibility and performance checks are intentionally deferred to the later handover review.
+**Status reviewed:** 2026-12-14, 15:46 Australia/Sydney. Locus is deployed at its custom domain. Phase 2 area comparison is merged and production-smoke-tested. Supabase dashboard access to Jesicat Platform is confirmed; rollback/monitoring rehearsal is being completed. Privacy, accessibility and performance checks are intentionally deferred to the later handover review.
 
 ## What is live
 
@@ -26,7 +26,7 @@
 - [ ] Check keyboard access, screen-reader labels, contrast and fallback states.
 - [ ] Review initial-load and map-data performance on desktop and mobile.
 - [ ] Complete the source and licence gates in [ASSET_INVENTORY.md](ASSET_INVENTORY.md), especially AEC terms and notices, Mosaic/Helix redistribution rights and vintages, ABS DataPack licensing evidence, exact NSW layer terms, workbook source sheets, and local third-party licence notices.
-- [x] Document rollback steps and a simple production-path monitoring procedure in [OPERATIONS.md](OPERATIONS.md); production exercise evidence will be added to the execution ledger.
+- [x] Document rollback steps and monitoring in [OPERATIONS.md](OPERATIONS.md); rehearse rollback to deployment `dpl_BCu6YbAqKMfYf2JKCap2Y7osSk8o` and restore `dpl_8pAHa9CNSwYEf6jxZFCwiL6jb2uT`. Both deployment states served HTTP 200; profile and comparison loaded after restoration.
 
 ## Phase 2 — Area comparison
 
