@@ -4,13 +4,13 @@
 
 | Milestone | Priority / status | Deliverables and acceptance evidence |
 | --- | --- | --- |
-| 1. Close release readiness | P0 · in progress | Mobile profile overflow fixed and verified at 390px; NSW and Australia workbook downloads verified in preview, including the Australia manifest SHA-256. Still inspect other narrow widths, accessibility and load performance; complete an upload network trace. |
-| 2. Data and deployment verification | P0 · partly verified | A controlled merge to `main` triggered a READY production deployment on `locus.jesicat.online` at `50711540976ac671027aa8445153bd2217513858`; workbook download checks passed on preview. Source and redistribution evidence, production download retest, and rollback/monitoring notes remain open. |
+| 1. Close release readiness | P0 · in progress | Mobile profile overflow fixed and preview-verified at 390px; NSW and Australia workbook downloads now verified in production, including size and Australia manifest SHA-256. Still inspect other narrow widths, accessibility and load performance; complete upload privacy/network and session-cleanup checks. |
+| 2. Data and deployment verification | P0 · partly verified | Controlled merge-to-production path verified; PR #4's shared Places migration/import and RLS/grant checks are recorded in its PR. Production workbook download sizes and digest passed on 14 Dec. Source redistribution evidence, Places database access reconciliation, and rollback/monitoring notes remain open. |
 | 3. Area comparison | P1 · proposed next augmentation | Compare two to four localities/SA4s using comparable Census 2021 measures, source vintage, denominators and caveats. Include graph, table and CSV export; label partial distributions and prevent misleading percentages. |
 | 4. Ecosystem integrations | P2 · gated | Use Locus as reference geography for other apps only through a documented, versioned interface. Do not duplicate Census datasets or expose user-uploaded business lists. |
 | 5. Maintenance | P2 · planned | Keep geography vintage, attribution, asset licences, privacy notices and performance limits current. |
 
-**Immediate next action:** finish the upload privacy trace, accessibility/performance review, production download retest, and source/licence gates. Then document rollback and monitoring before starting area comparison.
+**Immediate next action:** finish the upload privacy trace, accessibility/performance review, source/licence gates and rollback/monitoring notes. Reconcile access to the shared Places database, then start area comparison.
 
 ## Shared places catalogue
 
