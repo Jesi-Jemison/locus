@@ -26,7 +26,10 @@
       chosen.splice(0, chosen.length);
       renderChosen();
       renderChoices();
-      renderComparison();
+      renderMetricChoices();
+      $('compareOutput').hidden = true;
+      $('compareExport').disabled = true;
+      $('compareStatus').textContent = 'Choose 2–4 areas from the same Census geography and compare published 2021 measures.';
     };
     $('compareExport').onclick = exportComparison;
     renderChoices();
