@@ -6,11 +6,11 @@
 | --- | --- | --- |
 | 1. Close release readiness | P0 · in progress | Mobile profile overflow fixed and preview-verified at 390px; PR #5 corrected the stale public label and production now reads “Public atlas”; NSW and Australia workbook downloads verified including manifest digest. Still inspect other narrow widths, accessibility and load performance; complete upload privacy/network and session-cleanup checks. |
 | 2. Data and deployment verification | P0 · partly verified | Controlled merge-to-production path verified; PR #4's shared Places migration/import and RLS/grant checks are recorded in its PR. Production workbook download sizes and digest passed on 14 Dec. Source redistribution evidence, Places database access reconciliation, and rollback/monitoring notes remain open. |
-| 3. Area comparison | P1 · implementation in PR #6; Vercel preview READY | Preview supports 2–4 same-type SAL/SA4 areas, comparable 2021 measures, source/vintage, denominators, caveats, graphs, table and CSV action. Manual locality/SA4 flows passed; downloaded CSV file inspection and production verification remain. |
+| 3. Area comparison | P1 · merged and production smoke-verified (PR #6) | Production supports 2–4 same-type SAL/SA4 comparisons using 2021 measures, source/vintage, denominators and caveats; charts and full table passed manual checks. CSV action is wired; the downloaded file was not captured for independent content inspection. |
 | 4. Ecosystem integrations | P2 · gated | Use Locus as reference geography for other apps only through a documented, versioned interface. Do not duplicate Census datasets or expose user-uploaded business lists. |
 | 5. Maintenance | P2 · planned | Keep geography vintage, attribution, asset licences, privacy notices and performance limits current. |
 
-**Immediate next action:** review PR #6, verify CSV file contents, and merge only after review; then confirm comparison in production. Continue upload privacy, accessibility/performance, source/licence and rollback/monitoring gates independently. Reconcile access to the shared Places database.
+**Immediate next action:** verify the comparison CSV file contents with a browser/download capture; continue upload privacy, accessibility/performance, source/licence and rollback/monitoring gates independently. Reconcile access to the shared Places database.
 
 ## Shared places catalogue
 
