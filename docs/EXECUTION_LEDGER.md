@@ -1,6 +1,6 @@
 # Locus execution ledger
 
-**Updated:** 14 December 2026, 14:15 Australia/Sydney
+**Updated:** 14 December 2026, 14:26 Australia/Sydney
 **Execution phase:** Phase 1 foundations/readiness (active in this chat)  
 **T0:** approximately 14 December 2026, 13:58 Australia/Sydney
 
