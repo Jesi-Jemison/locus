@@ -1,9 +1,9 @@
 # Locus execution ledger
 
-**Updated:** 14 December 2026, 15:46 Australia/Sydney  
+**Updated:** 18 December 2026, 11:34 Australia/Sydney  
 **Phase 1:** operational rehearsal complete; database access verified through the dashboard; source/licence and deferred handover gates remain  
 **Phase 2:** area comparison merged and production smoke-tested  
-**Production source:** `2e223cfc383195a23925f5fb3a72be69ac722625` (Vercel READY)
+**Production source:** `dbfe1999de065020e51924feaadf3fa6a1114e05` (Vercel READY)
 
 ## Verified repository and deployment state
 
@@ -15,20 +15,24 @@
 - Production workbook downloads passed on 14 Dec: NSW 11,251,365 bytes; Australia 27,024,583 bytes, SHA-256 `053bcbf3d4e4eaa0a3295a9fe3372d42101bbdbd388d4dbd20c4e99d6f5fd597` matches the manifest.
 - A synthetic valid CSV appeared as one pending Business Lists record. No real user data was used.
 
-## Phase 1 status — partly complete
+## Phase 1 status — release gates still open
 
-Completed: repository/deployment recheck, public-label fix and live verification, production map/profile smoke checks, prior download checks, synthetic CSV UI test, project docs reconciliation.
+Completed: deployment and production-domain checks; rollback and monitoring rehearsal; read-only Platform database inspection; live map, profile, theme and download smoke checks; demographic comparison flow and independent CSV export inspection.
 
-Outstanding blockers:
+Latest review — 18 December 2026, 11:34 Australia/Sydney:
 
-1. **Upload privacy:** the browser connection did not expose network/resource traces or DevTools Network. Whether file bytes leave the browser and whether session data is cleared on reload/tab close remain unverified.
-2. **Responsive/accessibility:** the earlier 390 px profile-table fix is verified. Other widths, keyboard/screen-reader use, contrast, reduced motion and error states are not fully checked; this run's browser API did not provide viewport resizing.
-3. **Performance:** no repeatable desktop/mobile measurements were available through the browser interface.
-4. **Source rights:** see `docs/ASSET_INVENTORY.md` for unresolved AEC derivative notice/acceptance, Mosaic/Helix rights/vintage, ABS DataPack product terms, exact NSW layer terms, workbook source sheets and vendor notices.
-5. **Supabase access reconciliation:** the Supabase dashboard shows Jesicat Platform (`ajznuoleavjrvzyfucvs`) under Jesicat Industries. Read-only SQL verified the `locus.places` table in private schema `locus`, RLS enabled, and 2 rows. There are no RLS policies on this table. No database writes were made. The Supabase connector exposes only Quiver (`rvflotbyhkxymmvyhpgo`) in Shirewood Forest Archers; `get_project` for Platform returns permission denied. Use the dashboard for authorized Platform inspection and never substitute Quiver. The plugin account/connection mismatch remains an integration limitation.
-6. **Operations (complete):** rollback/monitoring runbook is in `docs/OPERATIONS.md`. A production rehearsal moved `locus.jesicat.online` from deployment `dpl_8pAHa9CNSwYEf6jxZFCwiL6jb2uT` to the adjacent docs-only deployment `dpl_BCu6YbAqKMfYf2JKCap2Y7osSk8o`, then promoted the original deployment back. During rollback the alias mapped to the target and the domain returned HTTP 200 with the Locus title, Public atlas label and comparison markup. After restoration the alias mapped back to `dpl_8pAHa9CNSwYEf6jxZFCwiL6jb2uT`; root returned HTTP 200 and browser verification loaded the Newtown 2021 profile and comparison view. `app.js`, `profiles.js`, `comparison.js` and the national download manifest returned HTTP 200. No database changes were made.
+- Production remains READY at commit `dbfe1999de065020e51924feaadf3fa6a1114e05`, alias `locus.jesicat.online`.
+- The live profile page rendered 15,352 Census localities and 107 SA4s, selected Newtown (NSW), and showed Census 2021 charts and source notes. A Newtown–Coogee comparison produced charts and a semantic table for the same 11 age categories.
+- The downloaded comparison CSV was independently parsed: 22 data rows (11 categories × 2 areas), 16,203 bytes, with both areas, metric, geography, source table/URL, denominator and boundary-vintage fields present on every row.
+- Responsive viewport review: no horizontal overflow at 360, 375, 390, 414, 768, 1024 or 1440 px. The Business Lists and Overlay Studio pages overflow by 8 px at 320 px. A CSS correction is being proposed in the current PR; production status is pending preview/deployment verification.
+- Label check: all visible form controls reviewed had accessible labels. Profile charts and comparison tables expose area/measure names and source context in the accessibility tree. Full keyboard, screen-reader, contrast, reduced-motion and error-state review is still open.
+- Upload code review found local file parsing and no application upload endpoint or browser storage calls. A synthetic CSV was accepted by the live UI in the earlier rehearsal. The available browser tooling still could not provide a network trace or verify all session/tab-close paths; privacy is not yet certified.
+- Performance timings remain unmeasured. The browser inspection surface does not expose the Performance API; Web Analytics was not enabled, so no tracking change was made.
+- The comparison CSV has now been independently inspected; that gate is closed.
+- Platform DB remains read-only verified through the Jesicat Platform dashboard: private `locus.places`, RLS enabled, 2 pilot rows, no policies. The connected Supabase plugin exposes Quiver under another organization and denies access to the Platform project; do not use Quiver.
+- Data redistribution remains a release blocker. The repository does not contain source-workbook licence records for Mosaic/Helix/SEIFA fields, AEC acceptance evidence/full derivative-product notice, ABS DataPack product README, exact NSW layer licence confirmation, or all bundled vendor notices. The referenced local `locus.xlsx` could not be located in the available user folders. Do not assert permission from general provider terms alone.
 
-The rollback/monitoring and dashboard-access checks requested for this pass are complete. Phase 1 is still not complete: source redistribution evidence remains unresolved, and privacy, accessibility/responsive, performance and CSV-capture checks are deferred to the later handover review. Locus is not V1 beta-ready.
+Phase 1 is not complete and the site is not ready to be described as a rights-cleared public beta.
 
 ## Phase 2 status — area comparison shipped
 
@@ -42,12 +46,14 @@ The rollback/monitoring and dashboard-access checks requested for this pass are 
 
 ## Remaining work
 
-1. Close source/licence evidence in `docs/ASSET_INVENTORY.md` before beta.
-2. At the later handover check, inspect upload privacy/session cleanup with network tracing; complete accessibility, keyboard, screen-reader, responsive-width and performance reviews; capture the comparison CSV for independent content inspection.
-3. The Supabase connector account mismatch remains an integration limitation; the correct Platform project was verified in the dashboard and no database changes were needed.
-4. Continue organization-directory research only with sourced, dated, reuse-cleared records; do not call any partial list comprehensive.
-5. Account integration is separate new scope; the Places catalogue is not authentication. No approved identity provider or isolation plan has been verified.
-6. The requested T+4/T+6/T+8/T+12 automations are not active; lookup returned no Locus task IDs.
+1. Close the rights audit in `docs/ASSET_INVENTORY.md`: obtain the source workbook and applicable commercial redistribution permissions/vintages for Mosaic/Helix; record AEC acceptance and prescribed derivative-product notice; retain ABS DataPack licence/readme; confirm the exact NSW locality-layer terms; and include applicable vendor license texts. If records cannot be obtained, remove affected data from public distribution before claiming a cleared public beta.
+2. Capture and retain an upload network trace with the synthetic fixture and verify session cleanup after reload and tab close. Existing source review is evidence only, not a runtime privacy certification.
+3. Complete the remaining accessibility review: keyboard-only flow, screen reader behavior, contrast, reduced motion, responsive edge cases and error/fallback states. Confirm the proposed 320 px layout correction in a preview.
+4. Measure desktop and mobile initial load and map-data performance using an approved measurement method. No analytics/tracking has been enabled.
+5. Reconcile the Supabase connector account so authorized inspection can reach Jesicat Platform directly; the dashboard inspection is complete and no database changes are pending.
+6. Continue sourced and reuse-cleared demolisher/developer/civil-contractor research separately; do not call a partial list comprehensive.
+7. Account integration is separate new scope; the Places catalogue is not authentication. No approved identity provider or isolation plan has been verified.
+8. No Locus reminder automations were active at the last checked state.
 
 ## Recovery
 
